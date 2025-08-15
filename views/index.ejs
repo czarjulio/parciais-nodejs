@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+    <%- include('./parciais/head.ejs') %>   
+<body>
+    
+    <!-- Inclusão de parcial NAV -->
+        <%- include('./parciais/nav.ejs') %>
+
+    <div class="conteudo-blog">
+       <h2 style="color: rgb(255, 51, 0); font-weight: bold;">Todo Blog</h2><br><br>
+        <% if (blogs.length > 0) { %>
+       <% blogs.forEach(blog => { %>
+    <h2><%- blog.titulo %></h2>
+    <p><%= blog.conteudo %></p>
+<% }) %>
+        <% } else { %>
+            <p>A lista do Blog está vazia</p>
+        <% } %>
+    </div>
+    <%- include('./parciais/footer.ejs') %>
+</body>
+</html>
